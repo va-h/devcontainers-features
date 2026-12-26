@@ -137,10 +137,14 @@ find_version_from_git_tags DIFFT_VERSION "$difft_url" "tags/"
 echo "Installing difft ${DIFFT_VERSION}..."
 mkdir /tmp/difft && cd /tmp/difft
 
-difft_filename="difft-${architecture}-${os}.tar.gz"
+if dpkg --compare-versions "$DIFFT_VERSION" ge 0.71.0; then
+    difft_filename="difft-${DIFFT_VERSION}-${architecture}-${os}.tar.gz"
+else
+    difft_filename="difft-${architecture}-${os}.tar.gz"
+fi
 echo "Downloading ${difft_filename}..."
-curl -sSL -o ${difft_filename} "${difft_url}/releases/download/${DIFFT_VERSION}/${difft_filename}"
-tar -xzf ${difft_filename} -C /usr/local/bin
+curl -fsSL -o "${difft_filename}" "${difft_url}/releases/download/${DIFFT_VERSION}/${difft_filename}"
+tar -xzf "${difft_filename}" -C /usr/local/bin
 rm -rf /tmp/difft
 
 # Clean up
