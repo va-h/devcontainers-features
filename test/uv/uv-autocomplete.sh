@@ -10,7 +10,10 @@ source dev-container-features-test-lib
 # Feature-specific tests
 # The 'check' command comes from the dev-container-features-test-lib.
 check "uv autocomplete bash" [ -e /usr/share/bash-completion/completions/uv ]
-check "uv autocomplete zsh"  [ -e /usr/share/zsh/vendor-completions/_uv ]
+check "uv and uvx autocomplete zsh" zsh -f -c '
+    autoload -Uz compinit && compinit -i -D &&
+        [[ ${_comps[uv]} == _uv && ${_comps[uvx]} == _uvx ]]
+'
 check "uv autocomplete fish" [ -e /usr/share/fish/completions/uv.fish ]
 
 # Report results

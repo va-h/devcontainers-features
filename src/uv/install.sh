@@ -155,19 +155,19 @@ rm -rf /var/lib/apt/lists/*
 uv --version
 
 enable_autocompletion() {
-    command=$1
-    ${command} bash >> /usr/share/bash-completion/completions/uv
-    ${command} zsh >> /usr/share/zsh/vendor-completions/_uv
-    ${command} fish >> /usr/share/fish/completions/uv.fish
+    "$@" bash >> /usr/share/bash-completion/completions/uv
+    # Zsh's compinit looks for #compdef on the first line of each file.
+    "$@" zsh > "/usr/share/zsh/vendor-completions/_$1"
+    "$@" fish >> /usr/share/fish/completions/uv.fish
 }
 
 if [ "$AUTOCOMPLETION"  = "true" ]; then
     mkdir -p /usr/share/fish/completions/
-    enable_autocompletion "uv generate-shell-completion"
+    enable_autocompletion uv generate-shell-completion
 
     # compability with older uv versions
     if command -v uvx &> /dev/null; then
-        enable_autocompletion "uvx --generate-shell-completion"
+        enable_autocompletion uvx --generate-shell-completion
     fi
 fi
 
